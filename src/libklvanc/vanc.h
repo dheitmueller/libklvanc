@@ -39,6 +39,7 @@
 #include <stdarg.h>
 #include <errno.h>
 #include <libklvanc/klrestricted_code_path.h>
+#include <libklvanc/vanc-smpte_2064_2.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -163,6 +164,10 @@ struct klvanc_context_s
 #define LIBKLVANC_SCTE104_MAX_FRAGMENTS (10)
 	struct klvanc_packet_header_s *scte104_fragments[LIBKLVANC_SCTE104_MAX_FRAGMENTS];
 	int scte104_fragment_count;
+
+	/* Preserve the layout of application-owned callback tables. */
+	klvanc_smpte_2064_2_callback smpte_2064_2_callback;
+	void *smpte_2064_2_opaque;
 };
 
 #define LIBKLVANC_LOGLEVEL_ERR 0

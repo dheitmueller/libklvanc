@@ -14,6 +14,7 @@ commonly found in SDI, including:
 - SMPTE ST 12-3 High Frame Rate Timecodes
 - SMPTE ST 352 Payload Identification
 - SMPTE ST 299-1 and ST 299-2 Audio Control packets
+- SMPTE ST 2064-2 SDI VANC transport of ST 2064-1 fingerprint containers
 - SMPTE RDD 8 Subtitle Distribution packets
 - SMPTE ST 2108-1 HDR/WCG Metadata Packing and Signaling
 
@@ -36,6 +37,15 @@ the klvanc-tools package, which make use of libklvanc in conjunction with
 Blackmagic cards to capture real SDI signals.
 
 https://github.com/stoth68000/klvanc-tools
+
+## ST 2064-2 SDI VANC
+
+Call `klvanc_smpte_2064_2_create_words()` to wrap an existing ST 2064-1
+fingerprint container in an ST 291-1 packet. Register
+`klvanc_context_set_smpte_2064_2_callback()` to receive the container bytes
+from `klvanc_packet_parse()`. The application generates and matches the
+fingerprints and schedules the VANC packet on the appropriate line of the
+following SDI frame.
 
 # LICENSE
 

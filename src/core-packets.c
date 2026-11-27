@@ -53,6 +53,7 @@ static struct type_s
 	{ 0x41, 0x07, VANC_TYPE_SCTE_104, parse_SCTE_104, klvanc_dump_SCTE_104, klvanc_free_SCTE_104, },
 	{ 0x60, 0x60, VANC_TYPE_SMPTE_S12_2, parse_SMPTE_12_2, klvanc_dump_SMPTE_12_2, free, },
 	{ 0x60, 0x61, VANC_TYPE_SMPTE_S12_3, parse_SMPTE_12_3, klvanc_dump_SMPTE_12_3, free, },
+	{ KLVANC_SMPTE_2064_2_DID, KLVANC_SMPTE_2064_2_SDID, VANC_TYPE_SMPTE_S2064_2, parse_SMPTE_2064_2, dump_SMPTE_2064_2, free, },
 	{ 0x41, 0x0c, VANC_TYPE_SMPTE_S2108_1, parse_SMPTE_2108_1, klvanc_dump_SMPTE_2108_1, free, },
 	{ 0x41, 0x01, VANC_TYPE_SMPTE_S352, parse_SMPTE_352, klvanc_dump_SMPTE_352, free, },
 	{ 0x61, 0x01, VANC_TYPE_EIA_708B, parse_EIA_708B, klvanc_dump_EIA_708B, free, },
@@ -249,7 +250,7 @@ int klvanc_packet_parse(struct klvanc_context_s *ctx, unsigned int lineNr, const
 
 	/* Scan the entire line for vanc frames */
 	unsigned int i = 0;
-	while (i < len - 7) {
+	while (len - i >= 8) {
 		/* Do a basic header parse */
 		struct klvanc_packet_header_s *hdr;
 		int ret = parse(ctx, arr + i, len - i, &hdr);

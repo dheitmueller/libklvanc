@@ -96,7 +96,11 @@ if !WINDOWS
 TEST_BINARIES += klvanc_smpte2038$(EXEEXT) klvanc_test_api$(EXEEXT)
 endif
 
-test: $(TEST_BINARIES)
+check_PROGRAMS = test_smpte_2064_2
+test_smpte_2064_2_SOURCES = test_smpte_2064_2.c
+
+test: $(TEST_BINARIES) test_smpte_2064_2$(EXEEXT)
+	./test_smpte_2064_2$(EXEEXT)
 	./klvanc_eia708$(EXEEXT)
 	./klvanc_genscte104$(EXEEXT)
 	./klvanc_scte104$(EXEEXT)

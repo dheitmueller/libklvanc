@@ -84,3 +84,7 @@ foreach exe_name: exe_names
     test('test_' + exe_name, exe)
   endif
 endforeach
+
+st2064_test = executable('test_smpte_2064_2', 'test_smpte_2064_2.c',
+  dependencies: libklvanc_dep)
+test('test_smpte_2064_2', st2064_test)

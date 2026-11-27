@@ -92,6 +92,11 @@ int parse_SMPTE_2108_1(struct klvanc_context_s *ctx, struct klvanc_packet_header
 int parse_SMPTE_352(struct klvanc_context_s *ctx,
 		    struct klvanc_packet_header_s *hdr, void **pp);
 
+/* core-packet-smpte_2064_2.c */
+int parse_SMPTE_2064_2(struct klvanc_context_s *ctx,
+		struct klvanc_packet_header_s *hdr, void **decoded);
+int dump_SMPTE_2064_2(struct klvanc_context_s *ctx, void *packet);
+
 /* core-packet-smpte_299.c */
 int parse_SMPTE_299_CONTROL(struct klvanc_context_s *ctx,
 			    struct klvanc_packet_header_s *hdr, void **pp);
