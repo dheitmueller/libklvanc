@@ -69,7 +69,11 @@ noinst_HEADERS += udp.h
 noinst_HEADERS += url.h
 noinst_HEADERS += version.h
 
-test: klvanc_eia708 klvanc_genscte104 klvanc_scte104 klvanc_smpte12_2 klvanc_smpte12_3 klvanc_afd klvanc_sdp klvanc_smpte2038 klvanc_sdp klvanc_gensmpte2038 klvanc_test_api
+check_PROGRAMS = test_rp207
+TESTS = test_rp207
+test_rp207_SOURCES = test_rp207.c
+
+test: test_rp207 klvanc_eia708 klvanc_genscte104 klvanc_scte104 klvanc_smpte12_2 klvanc_smpte12_3 klvanc_afd klvanc_sdp klvanc_smpte2038 klvanc_sdp klvanc_gensmpte2038 klvanc_test_api
 	./klvanc_eia708
 	./klvanc_genscte104
 	./klvanc_scte104
@@ -80,3 +84,4 @@ test: klvanc_eia708 klvanc_genscte104 klvanc_scte104 klvanc_smpte12_2 klvanc_smp
 	./klvanc_sdp
 	./klvanc_smpte2038 -i ../samples/smpte2038-sample-pid-01e9.ts -P 0x1e9
 	./klvanc_test_api
+	./test_rp207

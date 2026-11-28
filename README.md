@@ -14,6 +14,7 @@ commonly found in SDI, including:
 - SMPTE ST 12-3 High Frame Rate Timecodes
 - SMPTE RDD 8 Subtitle Distribution packets
 - SMPTE ST 2108-1 HDR/WCG Metadata Packing and Signaling
+- SMPTE RP 207 Program Description Data (descriptor tag, length, and opaque descriptor bytes)
 
 By providing both encoders and decoders, the library can be used for common
 use cases involving both capture of SDI (and subsequent decoding) as well as

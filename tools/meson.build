@@ -61,3 +61,8 @@ foreach exe_name: [
     )
   endif
 endforeach
+
+rp207_test = executable('test_rp207', 'test_rp207.c',
+  dependencies: libklvanc_dep,
+)
+test('test_klvanc_rp207', rp207_test)
